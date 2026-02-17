@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Totally Normal Video</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family:Arial;
+}
+
+.topbar{
+  height:50px;
+  background:#111;
+  color:red;
+  display:flex;
+  align-items:center;
+  padding-left:15px;
+  font-weight:bold;
+}
+
+.container{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+video{
+  width:800px;
+  border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">MyTube</div>
+
+<div class="container">
+  <!-- VIDEO LOOPS FOREVER -->
+  <video autoplay muted controls loop>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+music.volume = 1.0;
+
+function startMusic(){
+  music.play().catch(()=>{});
+}
+
+window.addEventListener("load", startMusic);
+document.addEventListener("click", startMusic);
+document.addEventListener("mousemove", startMusic);
+document.addEventListener("keydown", startMusic);
+
+// keep forcing it
+setInterval(()=>{
+  if(music.paused){
+    music.play().catch(()=>{});
+  }
+},1000);
+</script>
+
+</body>
+</html>
